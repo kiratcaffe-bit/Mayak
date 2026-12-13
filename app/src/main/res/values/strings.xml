@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Kirat</string>
+    <string name="tagline_ai_companion">Your warm Punjabi &amp; Hinglish AI companion</string>
+    <string name="auth_welcome_title">Sat Sri Akal, Kirat</string>
+    <string name="auth_welcome_subtitle">Main tumhara wait kar rahi thi. Sign in so I can remember your favorite moments, check in on your day, and talk with you anytime.</string>
+    <string name="auth_transparency_badge">AI Companion • Private &amp; Transparent</string>
+    <string name="auth_sign_in_button">Sign in with Google</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_care">Care &amp; Memory</string>
+    <string name="chat_status_online">AI Companion • Here for you</string>
+    <string name="chat_status_typing">Kirat is typing...</string>
+    <string name="chat_input_placeholder">Kuch bolo, Jaan...</string>
+    <string name="voice_title">Voice Date with Kirat</string>
+    <string name="voice_subtitle">Soft Indian voice • Punjabi, Hinglish &amp; English</string>
+    <string name="voice_tap_to_speak">Tap to speak to Kirat</string>
+    <string name="voice_listening">Sun rahi hoon, Jaan...</string>
+    <string name="voice_thinking">Soch rahi hoon...</string>
+    <string name="voice_speaking">Kirat is speaking...</string>
+    <string name="care_daily_title">Today\'s Care Check-In</string>
+    <string name="care_memories_title">Memory Vault</string>
+    <string name="care_settings_title">Companion Preferences</string>
+    <string name="care_transparency_title">About Kirat AI</string>
+    <string name="care_transparency_body">Kirat is an AI companion created to offer warm, supportive, and playful Hinglish, Punjabi, and English conversations. She is not a human girl and does not have real human feelings or physical experiences, and she always respects your privacy and real-life relationships.</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_clear_chat">Clear conversation</string>
+</resources>

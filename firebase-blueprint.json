@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserCompanionProfile": {
+      "title": "UserCompanionProfile",
+      "description": "User preferences and daily care check-in state for Kirat AI companion.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Preferred pet name Kirat uses for the user."
+        },
+        "languageStyle": {
+          "type": "string",
+          "enum": ["hinglish_punjabi", "punjabi_heavy", "english_hinglish"],
+          "description": "Conversational language blend preference."
+        },
+        "waterGlasses": {
+          "type": "integer",
+          "description": "Number of water glasses logged today."
+        },
+        "ateBreakfast": {
+          "type": "boolean",
+          "description": "Whether breakfast was logged today."
+        },
+        "ateLunch": {
+          "type": "boolean",
+          "description": "Whether lunch was logged today."
+        },
+        "ateDinner": {
+          "type": "boolean",
+          "description": "Whether dinner was logged today."
+        },
+        "currentMood": {
+          "type": "string",
+          "description": "Latest emotional check-in mood."
+        },
+        "careDateKey": {
+          "type": "string",
+          "description": "Local YYYY-MM-DD key for daily care counters."
+        },
+        "autoSpeakVoice": {
+          "type": "boolean",
+          "description": "Whether Kirat automatically speaks replies aloud in voice mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "nickname",
+        "languageStyle",
+        "waterGlasses",
+        "ateBreakfast",
+        "ateLunch",
+        "ateDinner",
+        "currentMood",
+        "careDateKey",
+        "autoSpeakVoice",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message in the conversation between the user and Kirat.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "kirat"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text."
+        },
+        "moodTag": {
+          "type": "string",
+          "description": "Optional emotion or tone tag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "sender",
+        "text",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Important personal detail or milestone Kirat remembers about the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short summary title of the memory."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Detailed memory note."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["favorite", "achievement", "feeling", "routine", "person"],
+          "description": "Category of personal memory."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["auto", "manual"],
+          "description": "Whether captured automatically from chat or added manually."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "detail",
+        "category",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserCompanionProfile" },
+      "description": "Per-user companion preferences and daily care state."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Per-user conversation history with Kirat."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Per-user personal memories and milestones remembered by Kirat."
+    }
+  }
+}

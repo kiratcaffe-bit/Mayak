@@ -1,0 +1,6 @@
+{
+  "name": "Kirat",
+  "description": "A warm, multilingual Punjabi, Hinglish, and English AI companion app with voice mode, daily care check-ins, and personal memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
